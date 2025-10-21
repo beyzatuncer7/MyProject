@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esprossolab</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.14"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.15.0/dist/cdn.min.js"></script>
+</head>
+<body style="background-color: black;">
+    <header x-data="{ menuitems:[
+        { href: '#slider',title:'ANASAYFA'},
+        { href: '#about',title:'ESPRESSOLAB'},
+        { href: '#menu',title:'MENÜ'},
+        { href: '#references',title:'BAHSETMELER'},
+        { href: '#contact',title:'İLETİŞİM'},
+        ]}" class="absolute z-50 top-0 w-full bg-black" >
+        <div class="container mx-auto py-4 flex items-center justify-between">
+            <a href="">
+                <img src="./images/espressolab.png" alt="Esprossolab" class="lg:w-[170px]">
+            </a>
+            <nav class="flex items-center gap-6 pl-6 ml-6 border-l border-gray-200 text-base">
+                <template x-for="(menuitem,index) in menuitems":key="index">
+                    <a x-bind:href="menuitem.href"   x-text="menuitem.title" class="font-medium text-white  hover:underline"></a>
+                    
+                </template>
+            </nav>
+            <div>
+                <a href="" class="px-4 py-2 text-sm font-semibold text-white bg-red-600 rounded shadow">REZERVASYON YAP</a>
+                
+            </div>
+        </div>
+    </header>
+    <div id="slider" x-data="slider" class="relative w-full h-screen overflow-hidden bg-black">
+        <template x-for="(slide,index) in slides">
+            <figure x-show ="currentIndex==index">
+                <img x-bind:src="slide" class="absolute z-0 size-full object-cover" />
+            </figure>
+
+        </template>
+        <button x-on:click="back()" class="absolute left-14 top-1/2 -translate-y-1/2 size-11 z-10 rounded-l-full bg-gray-100 hover:bg-gray-200 shadow-md">
+            <svg class="size-8 text-gray-600 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http:/www.w3.org/200/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7-7-7"></path>
+
+            </svg>
+        </button>
+        <button x-on:click="next()" class="absolute right-14 top-1/2 -translate-y-1/2 size-11 z-10 rounded-r-full bg-gray-100 hover:bg-gray-200 shadow-md">
+            <svg  class="size-8 text-gray-600 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http:/www.w3.org/200/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+
+            </svg>
+        </button>
+    </div>
+    <div id="abaout" class=""py-20>
+        <div class="container mx-auto px-4">
+            <div class="flex flex-row gap-12 items-center">
+                <div class="w-6/12">
+                    <img src="./images/about-us-1.jpg" alt="espressolab kahve demleme görseli" class="w-full rounded-lg">
+                </div>
+                <div class="w-6/12">
+                    <img src="./images/espressolab.png" alt="Esprossolab" class="w-[180px] brightness-0">
+                    <p class="mt-6 text-gray-500">
+                        "Türkiye'nin en yenilikçi kahve zinciri olarak; kahve tutkunlarına dünyadaki gurme kahve kültürünün değişik tatlarını sunuyoruz. 2014'te İstanbul Bilgi Üniversitesi'nde ilk mağazamızla kapılarımızı açtığımız andan itibaren kahve tutkuları arasında önemli bir hayran kitlesine sahip olduk. İyi kahveye olan tutkumuzu her geçen gün daha fazla kahve severle paylaşmak için çok çalışıyoruz. Global bir marka olma yolunda ilerleyen şirketimizin 1 kavurma merkezi, Türkiye ve yurt dışında toplam 213 mağazası bulunmaktadır. 2024 yılı içerisinde mağaza sayımızı 400'e çıkarmayı hedeflemekteyiz."
+
+
+                    </p>
+                </div>
+            </div>
+            <div class="w-full rounded-lg bg-gray-500 my-8 p-14">
+                <h2 class="text-2xl text-white font-semibold">KAHVEMİZİ KENDİMİZ KAVURUYORUZ</h2>
+                <p class="mt-4 text-gray-300">
+                    "Tanzanya, Etiyopya, Endonezya, Guatemala, Kolombiya, Brezilya ve Kenya'daki yerel çiftlikleri bizzat ziyaret ediyor ve yerel üreticileri destekleyen programlar geliştiriyoruz. Çiftliklerden en iyi çekirdekleri seçiyor ve kahvemizi, dünyaca ünlü kahve uzmanı Renato Correira danışmanlığında kahve kavurma profillerini sürekli güncelleyerek kendi kavurma merkezimizde taze bir şekilde kavuruyoruz. Misafirlerimize sunduğumuz kahvelerin en büyük özelliği uzun stoklu olmamasıdır. Bizim için nitelikli kahve taze kahvedir."
+                </p>
+                <p class="mt-4 text-gray-300">"Zincir kahve markaları yurt dışından gelen ve 6 aydan hatta 1 yıldan uzun süreli kahveleri piyasaya sürmektedir. Biz bunu yapmıyoruz. En ileri kavurma tekniklerinin kullanıldığı üretim süreçlerine dayalı en kaliteli ürünü sunarak, Nitelikli Kahve akımının Türkiye'deki en başarılı temsilcilerinden biriyiz."</p>
+            </div>
+             <div class="flex flex-row gap-12 items-center"> 
+                <div class="w-6/12">
+                    <h2 class="text-3xl text-black font-bold"><span class="text-gray-500">RESPONSİBLE TOGETHER</span>HAREKETİ İLE SÜRDÜRÜLEBİLİR KAHVE </h2>
+                    <p class="mt-6 text-gray-500">
+                        "Türkiye'nin en yenilikçi kahve zinciri olarak; kahve tutkunlarına dünyadaki gurme kahve kültürünün değişik tatlarını sunuyoruz. 2014'te İstanbul Bilgi Üniversitesi'nde ilk mağazamızla kapılarımızı açtığımız andan itibaren kahve tutkuları arasında önemli bir hayran kitlesine sahip olduk. İyi kahveye olan tutkumuzu her geçen gün daha fazla kahve severle paylaşmak için çok çalışıyoruz. Global bir marka olma yolunda ilerleyen şirketimizin 1 kavurma merkezi, Türkiye ve yurt dışında toplam 213 mağazası bulunmaktadır. 2024 yılı içerisinde mağaza sayımızı 400'e çıkarmayı hedeflemekteyiz."
+
+                        
+
+                    </p>
+                </div>
+                <div class="w-6/12">
+                    <img src="./images/about-us-2.jpg" alt="sürdürülebilir kahve görseli" class="w-full rounded-lg">
+                </div>
+                
+            </div>
+            
+
+        </div>
+    </div>
+    <div id="menu" x-data="menu" class=" py-20 bg-gray-100"> 
+        <div x-data ="{ tabs:['Yiyecekler','İçecekler','Ürünler']}" class="max-w-md mx-auto mb-8 flex gap-x-4 p-2 bg-white shadow-md rounded-lg">
+            <template x-for="(tab,index) in tabs":key="index">
+                <button x-text="tab" x-on:click="change(index)" x-bind:class="{'bg-red-600 text-white': currentIndex==index}" class="flex-1 py-2 px-4 rounded-md transition-all duration-300"></button >
+            </template>
+        </div>
+        <div class="container mx-auto px-4">
+            <div x-show="currentIndex==0">
+                <div class="grid gap-4 grid-cols-3">
+                    <template x-for="(food,index) in foods":key="index">
+                        <div class="bg-white w-full shadow-md rounded-3xl p-1 max-w-[445px]">
+                            <img x-bind:src="food.image" x-bind:alt="food.name" class="h-60 rounded-3xl w-full object-cover">
+                            <p x-text="food.name" class="text-lg font-semibold text-gray-800 p-3 text-center"></p>
+
+                        </div>
+                    </template>
+                   
+                </div>
+
+            </div>
+            <div x-show="currentIndex==1">
+                <div class="grid gap-4 grid-cols-3">
+                    <template x-for="(drink,index) in drinks":key="index">
+                        <div class="bg-white w-full shadow-md rounded-3xl p-1 max-w-[445px]">
+                            <img x-bind:src="drink.image" x-bind:alt="drink.name" class="h-60 rounded-3xl w-full object-cover">
+                            <p x-text="drink.name" class="text-lg font-semibold text-gray-800 p-3 text-center"></p>
+
+                        </div>
+                    </template>
+                   
+                </div>
+            </div>
+            <div x-show="currentIndex==2">
+                <div class="grid gap-4 grid-cols-3">
+                    <template x-for="(product,index) in products":key="index">
+                        <div class="bg-white w-full shadow-md rounded-3xl p-4 flex ">
+                            <div class="size-48" >
+                                 <img x-bind:src="product.image" x-bind:alt="product.name" class="size-full rounded-3xl  object-cover bg-gray-100">
+                            </div>
+                            <div class="flex-auto ml-4">
+                                <h5 x-text="product.type" class="text-sm font-medium text-red-600"></h5>
+                                <h2 x-text="product.name" class="text-lg font-medium "></h2>
+                                <div class="border-t border-gray-200 mt-16 pt-4 text-sm font-medium flex">
+                                    <div class="flex-auto">
+                                        <button x-text="`${product.price} ₺`" class="px-4 py-2.5 border-gray-200 rounded-full text-black tracking-wider"></button>
+                                    </div>
+                                    <button
+                                         class="px-4 py-2.5 border border-gray-200  rounded-full text-white bg-gray-800 transition hover:bg-red-600">Sepete ekle
+                                        </button>
+                                    
+                                    
+
+                                </div>
+                            </div>
+                           
+
+                        </div>
+                    </template>
+
+            </div>
+        </div>
+
+    
+    
+    </div>
+    <div id="references" x-data="references" class="py-20">
+        <div class="container mx-auto flex flex-row items-center rounded-lg overflow-hidden bg-gray-100 items-stretch">
+            <div class="relative w-1/2 bg-red-500  flex items-center">
+                <div class="w-64 mx-auto text-5xl font-semibold text-white">
+                    <span class="block">Müşteriler</span>
+                    <span class="block">Neler</span>
+                    <span class="block">Söylüyor</span>
+                </div>
+                 <div class="absolute right-2 bottom-2 block">
+                     <button x-on:click="change(currentIndex-1)" class="rounded-l-full bg-gray-100 text-gray-600 font-bold w-12 h-10 hover:bg-gray-200">&#8592;</button>
+                    <button x-on:click="change(currentIndex+1)" class="rounded-l-full bg-gray-100 text-gray-600 font-bold w-12 h-10 hover:bg-gray-200">&#8594;</button>
+                </div>
+            </div>
+            <div class="w-1/2">
+                <template x-for="(comment,index) in comments":key="index">
+                    <div x-show="currentIndex==index" class="p-14 min-h-72">
+                        <span class="absolute top-8 left-8 text-red-500 text-6xl font-bold opacity-70 select-none">❝
+                        </span>
+                        <p x-text="comment.message" class="text-2xl text-gray-700 font-normal italic"></p>
+                        <h4 x-text="comment.fullname" class="text-md font-bold text-gray-900 mt-2"></h4>
+                    </div>
+                </template>
+            </div>
+
+
+        </div>
+
+    </div>
+    <script>
+        document.addEventListener('alpine:init',()=>{
+
+        
+            Alpine.data('slider',()=>({
+                slides:[
+
+                    './images/slide-1.jpeg',
+                    './images/slide-2.jpeg',
+                    './images/slide-3.jpeg',
+                ],
+                currentIndex:0,
+                back(){
+                    if (this.currentIndex>1){
+                        this.currentIndex=this.currentIndex-1;
+                    }
+                },
+                next(){
+                    if(this.currentIndex < this.slides.length-1){
+                        this.currentIndex=this.currentIndex+1;
+                    }else{
+                        this.currentIndex=0;
+                    }
+                }
+            }))
+        
+             Alpine.data('menu',() =>({
+            foods:[
+                {image:'./images/foods/1.png',name:'Portakallı Kek'},
+                {image:'./images/foods/2.png',name:'Parça Çikolata Kuki'},
+                {image:'./images/foods/3.png',name:'Peynirli Simit Sandviç'},
+                {image:'./images/foods/4.jpeg',name:'Ekşi Mayalı Hindi Fümeli Sandviç'},
+                {image:'./images/foods/5.png',name:'Mont Blanc'},
+                {image:'./images/foods/6.jpeg',name:'Lotus Cheesecake'},
+
+            
+            ],
+            drinks:[
+                {image:'./images/drinks/1.jpg',name:'Spanish Latte'},
+                {image:'./images/drinks/2.jpeg',name:'Iced Caffe Latte'},
+                {image:'./images/drinks/3.jpeg',name:'Iced Lotus Latte'},
+                {image:'./images/drinks/4.jpeg',name:'Sour Green Plum Shake'},
+                {image:'./images/drinks/5.jpeg',name:'Iced Matcha Latte'},
+                {image:'./images/drinks/6.jpeg',name:'Cranberry Hibicus'},
+
+            ],
+            products:[
+                {"image": "./images/products/1.png",
+                "type": "Kahve",
+                "name": "Kenya Karogoto 250 g",
+                "price": "450,00"},
+                {"image": "./images/products/2.png",
+                "type": "Kahve",
+                "name": "El Salvador El Cerro Pacas 250 g",
+                "price": "450,00"},
+                {"image": "./images/products/3.png",
+                "type": "Termos",
+                "name": "Tutacaklı Bordo Termos 480 ml",
+                "price": "825,00"},
+                {"image": "./images/products/4.png",
+                "type": "Termos",
+                "name": "Siyah Uzun Termos 480 ml",
+                "price": "825,00"},
+                {"image": "./images/products/5.png",
+                "type": "Çay",
+                "name": "Kuşburnu 50 g",
+                "price": "825,00"},
+                {"image": "./images/products/6.png",
+                "type": "Çay",
+                "name": "Winterfell Tea 50 g",
+                "price": "825,00"},
+               
+            ],
+            currentIndex:1,
+            change(index){
+                this.currentIndex=index;
+
+            }
+         }))
+            
+             Alpine.data('references',() => ({
+                comments:[
+                    { message:'Espressolab benim için kahve deneyiminin zirvesidir!', fullname: 'John Doe'},
+                    { message:'Espressolab sadece kahve içmekle kalmıyor aynı zamanda bir kahve sanatını yaşamanızı sağlıyor', fullname: 'Winter Doe'},
+                    { message:'Espressolab\'in kahveleri mükemmel kalitede ve çeşitli', fullname: 'John Wick'},
+
+                ],
+                currentIndex:0,
+                change(index){
+                    var lastIndex= this.comments.length-1;
+
+                    if(index<0)
+                    {
+                        this.currentIndex=lastIndex;
+                    } 
+                    else if(index>lastIndex)
+                    {
+                        this.currentIndex=0;
+
+                    } 
+                    else
+                    {
+                        this.currentIndex=index;  
+                    }
+                }
+
+             }))
+
+        
+        })
+
+    </script>
+    
+</body>
+</html>
